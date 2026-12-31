@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>計算ヒーロー08</title>
-  <meta property="og:title" content="計算ヒーロー08">
-    <meta property="og:description" content="【１年算数たし算】100までの数のたし算の練習アプリです。">
-    <meta property="og:type" content="website">
+  <title>計算ヒーロー０８ - 100までのかずのたしざん</title>
+  <!-- 8番目のヒーロー「シアンウェーブ」SVGファビコン -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 70'%3E%3Ccircle cx='30' cy='35' r='28' fill='%2306b6d4' opacity='0.2'/%3E%3Cpath d='M18 28 L6 58 L22 52 L30 58 L38 52 L54 58 L42 28 Z' fill='%2306b6d4'/%3E%3Crect x='20' y='26' width='20' height='24' rx='4' fill='%2322d3ee' stroke='%2306b6d4' stroke-width='2'/%3E%3Cpath d='M30 30 L32 34 L36 34 L33 37 L34 41 L30 38 L26 41 L27 37 L24 34 L28 34 Z' fill='%23facc15'/%3E%3Crect x='19' y='44' width='22' height='4' rx='1' fill='%23facc15' stroke='%231e293b' stroke-width='0.8'/%3E%3Cpath d='M18 28 L10 40 L14 42 L20 32 Z' fill='%2322d3ee' stroke='%2306b6d4' stroke-width='1.5'/%3E%3Cpath d='M42 28 L50 40 L46 42 L40 32 Z' fill='%2322d3ee' stroke='%2306b6d4' stroke-width='1.5'/%3E%3Ccircle cx='30' cy='18' r='11' fill='%2306b6d4'/%3E%3Cpath d='M22 17 Q30 11 38 17 Q30 23 22 17 Z' fill='%23ffffff' stroke='%231e293b' stroke-width='1.5'/%3E%3Ccircle cx='26' cy='17' r='1.5' fill='%230284c7'/%3E%3Ccircle cx='34' cy='17' r='1.5' fill='%230284c7'/%3E%3Cpath d='M30 7 L30 2 M30 7 L26 4 M30 7 L34 4' stroke='%23facc15' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
@@ -208,18 +207,21 @@
 
             <!-- エフェクト星/スパーク -->
             <polygon points="185,25 188,32 195,32 189,37 191,44 185,40 179,44 181,37 175,32 182,32" fill="#facc15"/>
-            <path d="M 160 30 L 180 15 M 175 45 L 195 35" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
           </svg>
         </div>
 
-        <!-- ボタンエリア（色と見た目を維持） -->
-        <div class="mb-3 z-10 w-full max-w-sm flex gap-3 px-2">
-          <button onclick="startGameFromTitle()" class="flex-1 bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-xl sm:text-2xl py-2.5 sm:py-3 px-4 rounded-2xl shadow-[0_5px_0_#be123c] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 font-fredoka border-2 border-white">
-            <i class="fa-solid fa-play text-lg sm:text-xl"></i>
+        <!-- ボタンエリア（スタート・つづきから・ずかん の3つを横並び・1行表示） -->
+        <div class="mb-3 z-10 w-full max-w-lg flex gap-2 px-2">
+          <button onclick="startGameFromTitle()" class="flex-1 whitespace-nowrap bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-sm sm:text-lg py-2.5 sm:py-3 px-2 sm:px-4 rounded-2xl shadow-[0_5px_0_#be123c] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5 font-fredoka border-2 border-white">
+            <i class="fa-solid fa-play text-xs sm:text-base"></i>
             <span>スタート</span>
           </button>
-          <button onclick="openZukanModal()" class="flex-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 hover:from-cyan-500 hover:to-indigo-600 text-white font-black text-xl sm:text-2xl py-2.5 sm:py-3 px-4 rounded-2xl shadow-[0_5px_0_#1e40af] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 font-fredoka border-2 border-white">
-            <i class="fa-solid fa-book-open text-lg sm:text-xl"></i>
+          <button onclick="openLoadModal()" class="flex-1 whitespace-nowrap bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white font-black text-sm sm:text-lg py-2.5 sm:py-3 px-2 sm:px-4 rounded-2xl shadow-[0_5px_0_#047857] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5 font-fredoka border-2 border-white">
+            <i class="fa-solid fa-key text-xs sm:text-base"></i>
+            <span>つづきから</span>
+          </button>
+          <button onclick="openZukanModal()" class="flex-1 whitespace-nowrap bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 hover:from-cyan-500 hover:to-indigo-600 text-white font-black text-sm sm:text-lg py-2.5 sm:py-3 px-2 sm:px-4 rounded-2xl shadow-[0_5px_0_#1e40af] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5 font-fredoka border-2 border-white">
+            <i class="fa-solid fa-book-open text-xs sm:text-base"></i>
             <span>ずかん</span>
           </button>
         </div>
@@ -261,15 +263,20 @@
             <span id="bonus-meter-text" class="text-[9px] sm:text-xs font-bold text-rose-700 font-fredoka whitespace-nowrap">0/50</span>
           </div>
 
-          <button onclick="openZukanModal()" class="bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-500 hover:to-blue-600 text-white font-black text-xs sm:text-sm px-2.5 sm:px-3 py-1 rounded-full shadow border border-white flex items-center gap-1 active:translate-y-0.5">
+          <button onclick="openZukanModal()" class="bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-500 hover:to-blue-600 text-white font-black text-xs sm:text-sm px-2.5 sm:px-3 py-1 rounded-full shadow border border-white flex items-center gap-1 active:translate-y-0.5 whitespace-nowrap">
             <i class="fa-solid fa-book-open"></i>
             <span>ずかん</span>
+          </button>
+
+          <button onclick="openSaveModal()" class="bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-xs sm:text-sm px-2.5 sm:px-3 py-1 rounded-full shadow border border-white flex items-center gap-1 active:translate-y-0.5 whitespace-nowrap">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>セーブ</span>
           </button>
         </div>
       </div>
 
       <!-- 中央計算式エリア -->
-      <div class="flex flex-col items-center justify-center my-auto py-0.5 z-10 w-full overflow-hidden">
+      <div class="flex flex-col items-center justify-center my-auto py-0.5 z-10 w-full overflow-visible">
         <div id="problem-box" class="flex items-center gap-2 sm:gap-4 bg-white/95 px-4 sm:px-7 py-2.5 sm:py-3.5 rounded-3xl border-2 border-pink-200 shadow-lg relative">
           
           <span id="num1" class="text-3xl sm:text-5xl font-black text-gray-800 tracking-wider font-fredoka">32</span>
@@ -340,30 +347,24 @@
     <!-- ========================================== -->
     <!-- 【メイン画面 Right 1/3】テンキー入力エリア -->
     <!-- ========================================== -->
-    <div class="w-1/3 h-full p-2 sm:p-3 bg-gradient-to-b from-pink-100/80 to-rose-100/80 flex flex-col items-center justify-between border-l border-pink-200 relative overflow-hidden">
-      
-      <!-- 案内ラベル -->
-      <div class="text-xs sm:text-sm font-black text-rose-600 bg-white/95 px-3 py-1 rounded-full border border-pink-300 shadow-sm mb-1 flex items-center gap-1.5 flex-shrink-0">
-        <i class="fa-solid fa-calculator text-pink-500"></i>
-        <span>テンキーで にゅうりょく</span>
-      </div>
+    <div class="w-1/3 h-full p-2 sm:p-3 bg-gradient-to-b from-pink-100/80 to-rose-100/80 flex flex-col items-center justify-center border-l border-pink-200 relative overflow-hidden">
 
       <!-- テンキーグリッド (3列 × 4行) -->
       <div class="grid grid-cols-3 gap-1.5 sm:gap-2.5 w-full max-w-[240px] sm:max-w-[280px] my-auto p-1">
-        <button onclick="pressKey('1')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-800 flex items-center justify-center">1</button>
-        <button onclick="pressKey('2')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-800 flex items-center justify-center">2</button>
-        <button onclick="pressKey('3')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-800 flex items-center justify-center">3</button>
+        <button onclick="pressKey('1')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-900 flex items-center justify-center">1</button>
+        <button onclick="pressKey('2')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-900 flex items-center justify-center">2</button>
+        <button onclick="pressKey('3')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-900 flex items-center justify-center">3</button>
         
-        <button onclick="pressKey('4')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-800 flex items-center justify-center">4</button>
-        <button onclick="pressKey('5')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-800 flex items-center justify-center">5</button>
-        <button onclick="pressKey('6')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-800 flex items-center justify-center">6</button>
+        <button onclick="pressKey('4')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-900 flex items-center justify-center">4</button>
+        <button onclick="pressKey('5')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-900 flex items-center justify-center">5</button>
+        <button onclick="pressKey('6')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-900 flex items-center justify-center">6</button>
 
-        <button onclick="pressKey('7')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-800 flex items-center justify-center">7</button>
-        <button onclick="pressKey('8')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-800 flex items-center justify-center">8</button>
-        <button onclick="pressKey('9')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-800 flex items-center justify-center">9</button>
+        <button onclick="pressKey('7')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-900 flex items-center justify-center">7</button>
+        <button onclick="pressKey('8')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-900 flex items-center justify-center">8</button>
+        <button onclick="pressKey('9')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-900 flex items-center justify-center">9</button>
 
         <button onclick="pressKey('clear')" class="keypad-btn aspect-square text-xs sm:text-sm font-black text-rose-500 bg-rose-50 flex items-center justify-center border-rose-300">けす</button>
-        <button onclick="pressKey('0')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-800 flex items-center justify-center">0</button>
+        <button onclick="pressKey('0')" class="keypad-btn aspect-square font-fredoka text-2xl sm:text-3xl font-black text-gray-900 flex items-center justify-center">0</button>
         <button onclick="pressKey('enter')" class="keypad-btn aspect-square text-xs sm:text-sm font-black text-white bg-gradient-to-r from-rose-500 to-pink-500 flex items-center justify-center border-rose-400 shadow-[0_4px_0_#be123c]">けってい</button>
       </div>
 
@@ -510,6 +511,90 @@
     </div>
   </div>
 
+  <!-- ========================================== -->
+  <!-- 【モーダル 4】セーブ（7桁のあいことば表示） -->
+  <!-- ========================================== -->
+  <div id="save-modal" class="fixed inset-0 bg-emerald-950/80 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-[60] p-3">
+    <div class="w-full max-w-md bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border-4 border-emerald-400 flex flex-col items-center gap-4 relative">
+      <div class="flex items-center justify-between w-full border-b border-emerald-100 pb-2">
+        <h2 class="text-lg sm:text-2xl font-black text-emerald-700 flex items-center gap-2 font-fredoka">
+          <i class="fa-solid fa-floppy-disk text-emerald-500"></i>
+          <span>あいことば（セーブ）</span>
+        </h2>
+        <button onclick="closeSaveModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold px-3 py-1 rounded-full text-xs transition-all">
+          <i class="fa-solid fa-xmark mr-1"></i> とじる
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm font-bold text-gray-600 text-center leading-relaxed">
+        この 7けたの すうじを メモしてね！<br>つぎは トップがめんの「つづきから」で はじめられるよ。
+      </p>
+
+      <div class="w-full bg-emerald-50 border-3 border-emerald-300 rounded-2xl py-4 px-3 text-center shadow-inner">
+        <div id="save-code-display" class="text-4xl sm:text-5xl font-black text-emerald-700 font-fredoka tracking-[0.2em]">0000000</div>
+      </div>
+
+      <div class="w-full grid grid-cols-3 gap-2 text-center bg-gray-50 rounded-xl p-2 border border-gray-200 text-xs font-bold text-gray-600">
+        <div>ヒーロー: <span id="save-info-hero" class="text-rose-600 font-black font-fredoka">0</span></div>
+        <div>てんつなぎ: <span id="save-info-dot" class="text-pink-600 font-black font-fredoka">0</span></div>
+        <div>ポイント: <span id="save-info-score" class="text-amber-600 font-black font-fredoka">0</span></div>
+      </div>
+
+      <div class="flex gap-3 w-full">
+        <button onclick="copySaveCode()" class="flex-1 bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white font-black text-sm sm:text-base py-2.5 px-4 rounded-2xl shadow-[0_4px_0_#047857] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 border-2 border-white">
+          <i class="fa-solid fa-copy"></i>
+          <span id="copy-btn-text">コピーする</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 【モーダル 5】つづきから（7桁のあいことば入力テンキー） -->
+  <!-- ========================================== -->
+  <div id="load-modal" class="fixed inset-0 bg-emerald-950/80 backdrop-blur-md flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-[60] p-3">
+    <div class="w-full max-w-md bg-white rounded-3xl p-4 sm:p-5 shadow-2xl border-4 border-emerald-400 flex flex-col items-center gap-3 relative">
+      <div class="flex items-center justify-between w-full border-b border-emerald-100 pb-2">
+        <h2 class="text-lg sm:text-xl font-black text-emerald-700 flex items-center gap-2 font-fredoka">
+          <i class="fa-solid fa-key text-emerald-500"></i>
+          <span>あいことばを いれてね</span>
+        </h2>
+        <button onclick="closeLoadModal()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold px-3 py-1 rounded-full text-xs transition-all">
+          <i class="fa-solid fa-xmark mr-1"></i> とじる
+        </button>
+      </div>
+
+      <!-- 7桁表示スロット -->
+      <div id="load-code-display" class="w-full bg-emerald-50 border-3 border-emerald-300 rounded-2xl py-2.5 px-3 text-center text-3xl sm:text-4xl font-black text-gray-900 font-fredoka tracking-[0.25em] min-h-[56px] flex items-center justify-center shadow-inner">
+        _ _ _ _ _ _ _
+      </div>
+
+      <!-- エラーメッセージ -->
+      <div id="load-error-msg" class="text-xs sm:text-sm font-black text-rose-600 min-h-[20px] text-center"></div>
+
+      <!-- 小1でも押しやすい画面テンキー -->
+      <div class="grid grid-cols-3 gap-2 w-full max-w-[280px]">
+        <button onclick="pressLoadKey('1')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 rounded-xl py-2.5 font-fredoka text-2xl font-black text-gray-900 shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5">1</button>
+        <button onclick="pressLoadKey('2')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 rounded-xl py-2.5 font-fredoka text-2xl font-black text-gray-900 shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5">2</button>
+        <button onclick="pressLoadKey('3')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 rounded-xl py-2.5 font-fredoka text-2xl font-black text-gray-900 shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5">3</button>
+        <button onclick="pressLoadKey('4')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 rounded-xl py-2.5 font-fredoka text-2xl font-black text-gray-900 shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5">4</button>
+        <button onclick="pressLoadKey('5')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 rounded-xl py-2.5 font-fredoka text-2xl font-black text-gray-900 shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5">5</button>
+        <button onclick="pressLoadKey('6')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 rounded-xl py-2.5 font-fredoka text-2xl font-black text-gray-900 shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5">6</button>
+        <button onclick="pressLoadKey('7')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 rounded-xl py-2.5 font-fredoka text-2xl font-black text-gray-900 shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5">7</button>
+        <button onclick="pressLoadKey('8')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 rounded-xl py-2.5 font-fredoka text-2xl font-black text-gray-900 shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5">8</button>
+        <button onclick="pressLoadKey('9')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 rounded-xl py-2.5 font-fredoka text-2xl font-black text-gray-900 shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5">9</button>
+        <button onclick="pressLoadKey('clear')" class="bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 rounded-xl py-2.5 text-xs font-black text-rose-600 shadow-[0_3px_0_#fda4af] active:translate-y-0.5">ぜんぶけす</button>
+        <button onclick="pressLoadKey('0')" class="bg-white hover:bg-emerald-50 border-2 border-emerald-300 rounded-xl py-2.5 font-fredoka text-2xl font-black text-gray-900 shadow-[0_3px_0_#6ee7b7] active:translate-y-0.5">0</button>
+        <button onclick="pressLoadKey('back')" class="bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 rounded-xl py-2.5 text-xs font-black text-amber-700 shadow-[0_3px_0_#fcd34d] active:translate-y-0.5">1もじけす</button>
+      </div>
+
+      <button onclick="submitLoadCode()" class="w-full max-w-[280px] bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-600 hover:from-emerald-500 hover:to-emerald-700 text-white font-black text-base sm:text-lg py-2.5 rounded-2xl shadow-[0_4px_0_#047857] active:translate-y-1 active:shadow-none transition-all border-2 border-white flex items-center justify-center gap-2">
+        <i class="fa-solid fa-play"></i>
+        <span>はじめる</span>
+      </button>
+    </div>
+  </div>
+
   <!-- JavaScript App Logic -->
   <script>
     // ==========================================
@@ -531,7 +616,7 @@
       try {
         const ctx = getAudioContext();
         const now = ctx.currentTime;
-        
+
         if (type === 'correct') {
           const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
           notes.forEach((freq, idx) => {
@@ -546,7 +631,6 @@
             osc.start(now + idx * 0.07);
             osc.stop(now + idx * 0.07 + 0.45);
           });
-
         } else if (type === 'tap') {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -559,7 +643,6 @@
           gain.connect(ctx.destination);
           osc.start(now);
           osc.stop(now + 0.08);
-
         } else if (type === 'dot') {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -572,7 +655,6 @@
           gain.connect(ctx.destination);
           osc.start(now);
           osc.stop(now + 0.06);
-
         } else if (type === 'stage-start') {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -585,7 +667,6 @@
           gain.connect(ctx.destination);
           osc.start(now);
           osc.stop(now + 0.2);
-
         } else if (type === 'fanfare' || type === 'hero-appear') {
           const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
           notes.forEach((freq, idx) => {
@@ -601,20 +682,20 @@
             osc.stop(now + idx * 0.08 + 0.4);
           });
         }
-      } catch(e) {}
+      } catch (e) {}
     }
 
     // ==========================================
     // 2. データ定義 & グローバル状態
     // ==========================================
     const HEROES_DATA = [
-      { id: 1, name: 'さくらレッド', color: '#ef4444', suit: '#f87171', colorName: 'レッド', poseName: '爆炎キック' },
+      { id: 1, name: 'さくらレッド', color: '#ef4444', suit: '#f87171', colorName: 'レッド', poseName: '正義のキック' },
       { id: 2, name: 'スカイブルー', color: '#0284c7', suit: '#38bdf8', colorName: 'ブルー', poseName: '疾風ブレイク' },
       { id: 3, name: 'サンシャイン', color: '#eab308', suit: '#fde047', colorName: 'イエロー', poseName: '閃光パンチ' },
       { id: 4, name: 'グリーンフォレスト', color: '#22c55e', suit: '#4ade80', colorName: 'グリーン', poseName: '自然のバリア' },
       { id: 5, name: 'パープルナイト', color: '#a855f7', suit: '#c084fc', colorName: 'パープル', poseName: '幻影ステップ' },
       { id: 6, name: 'オレンジフレア', color: '#f97316', suit: '#fb923c', colorName: 'オレンジ', poseName: '爆炎キャノン' },
-      { id: 7, name: 'ピンクサクラ', color: '#ec4899', suit: '#f472b6', colorName: 'ピンク', poseName: '正義のハート' },
+      { id: 7, name: 'ピンクサクラ', color: '#ec4899', suit: '#f472b6', colorName: 'ピンク', poseName: '華麗なる舞' },
       { id: 8, name: 'シアンウェーブ', color: '#06b6d4', suit: '#22d3ee', colorName: 'シアン', poseName: '氷結スラッシュ' },
       { id: 9, name: 'ライムスパーク', color: '#84cc16', suit: '#a3e635', colorName: 'ライム', poseName: '電光石火' },
       { id: 10, name: 'アンバーボルト', color: '#d97706', suit: '#fbbf24', colorName: 'アンバー', poseName: '大地の大地雷' },
@@ -716,37 +797,30 @@
       }
     ];
 
-    function buildAllAdditionProblems() {
-      const list = [];
-
-      for (let a = 1; a <= 9; a++) {
-        for (let b = 1; b <= 9; b++) {
-          if (a + b <= 10) {
-            list.push({ num1: a * 10, num2: b * 10, ans: (a + b) * 10, type: 1 });
-          }
+    // 100までのかずのたしざん 問題リスト
+    // ・何十+何十 (40+20など、答え100以下)
+    // ・何十+一位数 (20+3など)
+    // ・何十何+一位数 (32+6など、くりあがりなし)
+    const ALL_ADDITION_PROBLEMS = [];
+    for (let a = 10; a <= 90; a += 10) {
+      for (let b = 10; b <= 90; b += 10) {
+        if (a + b <= 100) {
+          ALL_ADDITION_PROBLEMS.push({ num1: a, num2: b, ans: a + b });
         }
       }
-
-      for (let a = 1; a <= 9; a++) {
-        for (let b = 1; b <= 9; b++) {
-          list.push({ num1: a * 10, num2: b, ans: a * 10 + b, type: 2 });
-        }
-      }
-
-      for (let a = 1; a <= 9; a++) {
-        for (let b = 1; b <= 8; b++) {
-          for (let c = 1; c <= 9; c++) {
-            if (b + c <= 9) {
-              list.push({ num1: a * 10 + b, num2: c, ans: a * 10 + b + c, type: 3 });
-            }
-          }
-        }
-      }
-
-      return list;
     }
-
-    const MASTER_PROBLEMS = buildAllAdditionProblems();
+    for (let a = 10; a <= 90; a += 10) {
+      for (let b = 1; b <= 9; b++) {
+        ALL_ADDITION_PROBLEMS.push({ num1: a, num2: b, ans: a + b });
+      }
+    }
+    for (let tens = 10; tens <= 90; tens += 10) {
+      for (let ones = 1; ones <= 8; ones++) {
+        for (let b = 1; b <= 9 - ones; b++) {
+          ALL_ADDITION_PROBLEMS.push({ num1: tens + ones, num2: b, ans: tens + ones + b });
+        }
+      }
+    }
 
     let unlockedHeroIds = [];
     let totalScore = 0;
@@ -757,16 +831,16 @@
     let problemPool = [];
     let currentProblems = [];
     let problemIndex = 0;
-    let currentInputVal = '';
     let isLocked = false;
     let isHintUsedCurrentProblem = false;
     let stagePointsGained = 0;
+    let currentInputStr = '';
 
     let isBonusActive = false;
     let bonusTimerId = null;
     let bonusTimeLeft = 60;
     let bonusEarnedPts = 0;
-    let currentBonusProblem = null;
+    let currentBonusAnswer = 0;
     let isBonusQuestionLocked = false;
 
     let currentMotif = null;
@@ -776,7 +850,7 @@
     // 3. 問題プール & 点つなぎモチーフ処理
     // ==========================================
     function initProblemPool() {
-      problemPool = [...MASTER_PROBLEMS];
+      problemPool = [...ALL_ADDITION_PROBLEMS];
       for (let i = problemPool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [problemPool[i], problemPool[j]] = [problemPool[j], problemPool[i]];
@@ -785,40 +859,32 @@
 
     function generate100PointsFromKeypoints(keypoints) {
       if (!keypoints || keypoints.length < 2) return [];
-
       const points = [...keypoints];
       const first = points[0];
       const last = points[points.length - 1];
       if (first.x !== last.x || first.y !== last.y) {
         points.push({ x: first.x, y: first.y });
       }
-
       let totalLen = 0;
       const segments = [];
       for (let i = 0; i < points.length - 1; i++) {
         const p1 = points[i];
         const p2 = points[i + 1];
-        const dx = p2.x - p1.x;
-        const dy = p2.y - p1.y;
-        const len = Math.sqrt(dx * dx + dy * dy);
+        const len = Math.hypot(p2.x - p1.x, p2.y - p1.y);
         segments.push({ p1, p2, len, startDist: totalLen });
         totalLen += len;
       }
-
       const result = [];
       const step = totalLen / 100;
-
       for (let i = 0; i < 100; i++) {
         const targetDist = i * step;
-        let seg = segments.find(s => targetDist >= s.startDist && targetDist <= s.startDist + s.len);
-        if (!seg) seg = segments[segments.length - 1];
-
+        let seg = segments.find(s => targetDist >= s.startDist && targetDist <= s.startDist + s.len) || segments[segments.length - 1];
         const segProgress = seg.len > 0 ? (targetDist - seg.startDist) / seg.len : 0;
-        const x = seg.p1.x + (seg.p2.x - seg.p1.x) * segProgress;
-        const y = seg.p1.y + (seg.p2.y - seg.p1.y) * segProgress;
-        result.push({ x: Math.round(x), y: Math.round(y) });
+        result.push({
+          x: Math.round(seg.p1.x + (seg.p2.x - seg.p1.x) * segProgress),
+          y: Math.round(seg.p1.y + (seg.p2.y - seg.p1.y) * segProgress)
+        });
       }
-
       return result;
     }
 
@@ -837,57 +903,43 @@
       currentProblems = [problemPool.pop(), problemPool.pop(), problemPool.pop()];
       problemIndex = 0;
       stagePointsGained = 0;
-      if (!isFirst) {
-        playSound('stage-start');
-      }
+      if (!isFirst) playSound('stage-start');
       renderProblem();
     }
 
     // ==========================================
-    // 4. テンキー入力処理
+    // 4. テンキー入力 & 判定
     // ==========================================
     function pressKey(key) {
       if (isLocked) return;
-
-      playSound('tap');
+      const ansText = document.getElementById('answer-text');
 
       if (key === 'clear') {
-        currentInputVal = '';
+        playSound('tap');
+        currentInputStr = '';
+        ansText.innerText = '?';
+        ansText.className = "text-pink-300 font-bold text-2xl sm:text-4xl z-10 font-fredoka";
       } else if (key === 'enter') {
-        if (currentInputVal !== '') {
-          checkAnswerValue(parseInt(currentInputVal, 10));
-        }
-        return;
+        if (currentInputStr === '') return;
+        checkAnswerValue(parseInt(currentInputStr, 10));
       } else {
-        if (currentInputVal.length < 3) {
-          currentInputVal += key;
-        }
-      }
-
-      updateAnswerDisplay();
-    }
-
-    function updateAnswerDisplay() {
-      const slotText = document.getElementById('answer-text');
-      if (currentInputVal === '') {
-        slotText.innerText = '?';
-        slotText.className = "text-pink-300 font-bold text-2xl sm:text-4xl z-10 font-fredoka";
-      } else {
-        slotText.innerText = currentInputVal;
-        slotText.className = "text-rose-600 font-black text-2xl sm:text-4xl z-10 font-fredoka";
+        if (currentInputStr.length >= 3) return;
+        playSound('tap');
+        currentInputStr += key;
+        ansText.innerText = currentInputStr;
+        ansText.className = "text-gray-900 font-black text-2xl sm:text-4xl z-10 font-fredoka";
       }
     }
 
     function checkAnswerValue(val) {
       if (isLocked) return;
-
       const p = currentProblems[problemIndex];
       const slotText = document.getElementById('answer-text');
 
       if (val === p.ans) {
         isLocked = true;
         playSound('correct');
-
+        slotText.innerText = val;
         slotText.className = "text-red-600 font-black text-2xl sm:text-4xl z-10 font-fredoka animate-pop-in";
 
         const pts = isHintUsedCurrentProblem ? 2 : 4;
@@ -902,42 +954,38 @@
 
         setTimeout(() => {
           problemIndex++;
-
           if (problemIndex >= 3) {
             openDotModal(stagePointsGained);
           } else {
             renderProblem();
           }
         }, 1000);
-
       } else {
         playSound('tap');
-        slotText.className = "text-red-500 font-black text-2xl sm:text-4xl z-10 animate-shake";
+        slotText.className = "text-red-500 font-black text-2xl sm:text-4xl z-10 font-fredoka animate-shake";
         setTimeout(() => {
-          currentInputVal = '';
-          updateAnswerDisplay();
+          currentInputStr = '';
+          slotText.innerText = '?';
+          slotText.className = "text-pink-300 font-bold text-2xl sm:text-4xl z-10 font-fredoka";
         }, 500);
       }
     }
 
     // ==========================================
-    // 5. SVGヒント描画
+    // 5. 問題描画 & 10の束/数図ブロックヒント
     // ==========================================
     function updateHeaderUI() {
       const scoreElem = document.getElementById('score-text');
       if (scoreElem) scoreElem.innerText = totalScore;
-
       const stageNumElem = document.getElementById('stage-num-text');
       if (stageNumElem) stageNumElem.innerText = stage;
 
       for (let i = 1; i <= 3; i++) {
         const star = document.getElementById(`star-${i}`);
         if (star) {
-          if (i <= problemIndex) {
-            star.className = "fa-solid fa-star text-amber-400";
-          } else {
-            star.className = "fa-regular fa-star text-amber-300 opacity-60";
-          }
+          star.className = i <= problemIndex
+            ? "fa-solid fa-star text-amber-400"
+            : "fa-regular fa-star text-amber-300 opacity-60";
         }
       }
 
@@ -948,101 +996,58 @@
       if (text) text.innerText = `${progress}/50`;
 
       if (totalScore >= nextBonusScoreThreshold && totalScore > 0 && !isBonusActive) {
-        const bonusLevel = Math.floor(nextBonusScoreThreshold / 50);
-        setTimeout(() => {
-          startBonusStage(bonusLevel);
-        }, 500);
+        setTimeout(() => startBonusStage(), 500);
       }
     }
 
     function createTenBundleSVG() {
       return `
-        <div class="inline-block flex-shrink-0" title="10のたば">
-          <svg width="28" height="56" viewBox="0 0 42 76" class="drop-shadow-sm select-none">
-            <g fill="#86efac" stroke="#15803d" stroke-width="1">
-              <ellipse cx="10" cy="10" rx="3.5" ry="2"/>
-              <ellipse cx="18" cy="8" rx="3.5" ry="2"/>
-              <ellipse cx="26" cy="8" rx="3.5" ry="2"/>
-              <ellipse cx="34" cy="10" rx="3.5" ry="2"/>
-              <ellipse cx="7" cy="14" rx="3.5" ry="2"/>
-              <ellipse cx="15" cy="13" rx="3.5" ry="2"/>
-              <ellipse cx="23" cy="12" rx="3.5" ry="2"/>
-              <ellipse cx="31" cy="13" rx="3.5" ry="2"/>
-              <ellipse cx="37" cy="14" rx="3.5" ry="2"/>
-            </g>
-            <path d="M 4 14 Q 21 17 38 14 L 38 68 Q 21 72 4 68 Z" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8"/>
-            <line x1="10" y1="14" x2="10" y2="69" stroke="#4ade80" stroke-width="1.5"/>
-            <line x1="16" y1="15" x2="16" y2="70" stroke="#16a34a" stroke-width="1.5"/>
-            <line x1="22" y1="15" x2="22" y2="70" stroke="#15803d" stroke-width="1.5"/>
-            <line x1="28" y1="15" x2="28" y2="70" stroke="#16a34a" stroke-width="1.5"/>
-            <line x1="33" y1="14" x2="33" y2="69" stroke="#4ade80" stroke-width="1.5"/>
-            <path d="M 2 28 Q 21 33 40 28 L 40 52 Q 21 57 2 52 Z" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
-            <text x="21" y="47" text-anchor="middle" font-family="'Fredoka', 'M PLUS Rounded 1c', sans-serif" font-weight="900" font-size="20" fill="#1f2937">10</text>
-          </svg>
-        </div>
+        <svg class="w-5 h-9 sm:w-6 sm:h-11 flex-shrink-0" viewBox="0 0 32 56">
+          <rect x="4" y="6" width="24" height="46" rx="4" fill="#bef264" stroke="#65a30d" stroke-width="1.5"/>
+          <line x1="10" y1="6" x2="10" y2="52" stroke="#65a30d" stroke-width="1"/>
+          <line x1="16" y1="6" x2="16" y2="52" stroke="#65a30d" stroke-width="1"/>
+          <line x1="22" y1="6" x2="22" y2="52" stroke="#65a30d" stroke-width="1"/>
+          <ellipse cx="16" cy="6" rx="12" ry="4" fill="#d9f99d" stroke="#65a30d" stroke-width="1.5"/>
+          <rect x="3" y="20" width="26" height="18" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+          <text x="16" y="34" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">10</text>
+        </svg>
       `;
     }
 
-    function createOneBlockSVG() {
+    function createUnitBlockSVG() {
       return `
-        <div class="inline-block flex-shrink-0" title="1のブロック">
-          <svg width="26" height="26" viewBox="0 0 34 34" class="select-none">
-            <rect x="2" y="4" width="29" height="29" rx="6" fill="#cbd5e1"/>
-            <rect x="1" y="1" width="29" height="29" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-            <circle cx="15.5" cy="15.5" r="8" fill="#ea580c"/>
-          </svg>
-        </div>
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" viewBox="0 0 32 32">
+          <rect x="4" y="4" width="26" height="26" rx="5" fill="#cbd5e1"/>
+          <rect x="2" y="2" width="26" height="26" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+          <circle cx="15" cy="15" r="7.5" fill="#f97316"/>
+        </svg>
       `;
     }
 
-    function renderVisualNumber(num) {
+    function renderGroupHTML(num) {
       const tens = Math.floor(num / 10);
       const ones = num % 10;
+      let html = '';
 
-      let tensHtml = '';
       if (tens > 0) {
-        const topRowTens = Math.min(tens, 5);
-        const bottomRowTens = tens > 5 ? tens - 5 : 0;
-
-        let topSvgs = '';
-        for (let i = 0; i < topRowTens; i++) topSvgs += createTenBundleSVG();
-
-        let bottomSvgs = '';
-        for (let i = 0; i < bottomRowTens; i++) bottomSvgs += createTenBundleSVG();
-
-        tensHtml = `
-          <div class="flex flex-col gap-0.5 items-start">
-            <div class="flex gap-0.5 items-center">${topSvgs}</div>
-            ${bottomRowTens > 0 ? `<div class="flex gap-0.5 items-center">${bottomSvgs}</div>` : ''}
-          </div>
-        `;
+        const row1 = Math.min(tens, 5);
+        const row2 = Math.max(0, tens - 5);
+        html += `<div class="flex flex-col gap-0.5">`;
+        html += `<div class="flex gap-0.5">${createTenBundleSVG().repeat(row1)}</div>`;
+        if (row2 > 0) html += `<div class="flex gap-0.5">${createTenBundleSVG().repeat(row2)}</div>`;
+        html += `</div>`;
       }
 
-      let onesHtml = '';
       if (ones > 0) {
-        const topRowOnes = Math.min(ones, 5);
-        const bottomRowOnes = ones > 5 ? ones - 5 : 0;
-
-        let topSvgs = '';
-        for (let i = 0; i < topRowOnes; i++) topSvgs += createOneBlockSVG();
-
-        let bottomSvgs = '';
-        for (let i = 0; i < bottomRowOnes; i++) bottomSvgs += createOneBlockSVG();
-
-        onesHtml = `
-          <div class="flex flex-col gap-0.5 items-start">
-            <div class="flex gap-0.5 items-center">${topSvgs}</div>
-            ${bottomRowOnes > 0 ? `<div class="flex gap-0.5 items-center">${bottomSvgs}</div>` : ''}
-          </div>
-        `;
+        const row1 = Math.min(ones, 5);
+        const row2 = Math.max(0, ones - 5);
+        html += `<div class="flex flex-col gap-0.5 justify-center">`;
+        html += `<div class="flex gap-0.5">${createUnitBlockSVG().repeat(row1)}</div>`;
+        if (row2 > 0) html += `<div class="flex gap-0.5">${createUnitBlockSVG().repeat(row2)}</div>`;
+        html += `</div>`;
       }
 
-      return `
-        <div class="flex items-start gap-1.5 flex-wrap">
-          ${tensHtml}
-          ${onesHtml}
-        </div>
-      `;
+      return `<div class="flex items-center gap-1.5">${html}</div>`;
     }
 
     function toggleHint() {
@@ -1052,35 +1057,27 @@
       document.getElementById('hint-pts-badge').innerText = "ヒント使用で +2pt";
 
       const p = currentProblems[problemIndex];
-      const container = document.getElementById('block-hint-container');
-      const leftGroup = document.getElementById('blocks-left-group');
-      const rightGroup = document.getElementById('blocks-right-group');
-
-      leftGroup.innerHTML = renderVisualNumber(p.num1);
-      rightGroup.innerHTML = renderVisualNumber(p.num2);
-
-      container.classList.remove('opacity-0', 'pointer-events-none');
+      document.getElementById('blocks-left-group').innerHTML = renderGroupHTML(p.num1);
+      document.getElementById('blocks-right-group').innerHTML = renderGroupHTML(p.num2);
+      document.getElementById('block-hint-container').classList.remove('opacity-0', 'pointer-events-none');
     }
 
     function renderProblem() {
       isLocked = false;
       isHintUsedCurrentProblem = false;
-      currentInputVal = '';
+      currentInputStr = '';
 
       const p = currentProblems[problemIndex];
       if (!p) return;
       document.getElementById('num1').innerText = p.num1;
       document.getElementById('num2').innerText = p.num2;
+      document.getElementById('answer-text').innerText = '?';
+      document.getElementById('answer-text').className = "text-pink-300 font-bold text-2xl sm:text-4xl z-10 font-fredoka";
 
-      updateAnswerDisplay();
-
-      const container = document.getElementById('block-hint-container');
-      container.classList.add('opacity-0', 'pointer-events-none');
+      document.getElementById('block-hint-container').classList.add('opacity-0', 'pointer-events-none');
       document.getElementById('hanamaru-overlay').classList.add('opacity-0');
-
       document.getElementById('hint-pts-badge').innerText = "ノーヒントで +4pt";
       document.getElementById('msg-text').innerText = "みぎのテンキーで こたえを 入力してね！";
-
       updateHeaderUI();
     }
 
@@ -1111,14 +1108,13 @@
           document.getElementById('dot-connected-val').innerText = currentDots;
         } else {
           clearInterval(stepInterval);
-          
           if (connectedDotCount >= 100) {
             setTimeout(() => {
               connectedDotCount = 0;
               saveGameProgress();
-
-              const newHero = HEROES_DATA.find(h => !unlockedHeroIds.includes(h.id));
-              if (newHero) {
+              const lockedHeroes = HEROES_DATA.filter(h => !unlockedHeroIds.includes(h.id));
+              if (lockedHeroes.length > 0) {
+                const newHero = lockedHeroes[0];
                 unlockedHeroIds.push(newHero.id);
                 updateHeroDock();
                 saveGameProgress();
@@ -1135,8 +1131,7 @@
 
     function closeDotModal() {
       playSound('tap');
-      const modal = document.getElementById('dot-modal');
-      modal.classList.add('opacity-0', 'pointer-events-none');
+      document.getElementById('dot-modal').classList.add('opacity-0', 'pointer-events-none');
       stage++;
       saveGameProgress();
       startStage();
@@ -1146,17 +1141,14 @@
       playSound('hero-appear');
       playSound('fanfare');
       confetti({ particleCount: 120, spread: 90, origin: { y: 0.4 } });
-
       document.getElementById('new-hero-svg-box').innerHTML = createHeroSVG(hero, 90);
       document.getElementById('new-hero-name').innerText = hero.name + ' をゲット！';
-      const overlay = document.getElementById('hero-get-overlay');
-      overlay.classList.remove('opacity-0', 'pointer-events-none');
+      document.getElementById('hero-get-overlay').classList.remove('opacity-0', 'pointer-events-none');
     }
 
     function closeHeroGetOverlay() {
       playSound('tap');
-      const overlay = document.getElementById('hero-get-overlay');
-      overlay.classList.add('opacity-0', 'pointer-events-none');
+      document.getElementById('hero-get-overlay').classList.add('opacity-0', 'pointer-events-none');
       closeDotModal();
     }
 
@@ -1165,11 +1157,9 @@
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
       if (!dotPoints || dotPoints.length === 0) return;
 
       const activeCount = Math.min(typeof dotsCount === 'number' ? dotsCount : connectedDotCount, 100);
-
       for (let i = 0; i < dotPoints.length; i++) {
         const pt = dotPoints[i];
         ctx.beginPath();
@@ -1180,23 +1170,19 @@
         ctx.lineWidth = 1;
         ctx.stroke();
       }
-
       if (activeCount > 1) {
         ctx.beginPath();
         ctx.moveTo(dotPoints[0].x, dotPoints[0].y);
         for (let i = 1; i < activeCount; i++) {
           ctx.lineTo(dotPoints[i].x, dotPoints[i].y);
         }
-        if (activeCount === 100) {
-          ctx.lineTo(dotPoints[0].x, dotPoints[0].y);
-        }
+        if (activeCount === 100) ctx.lineTo(dotPoints[0].x, dotPoints[0].y);
         ctx.strokeStyle = '#f43f5e';
         ctx.lineWidth = 4.5;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.stroke();
       }
-
       for (let i = 0; i < activeCount; i++) {
         const pt = dotPoints[i];
         ctx.beginPath();
@@ -1216,20 +1202,16 @@
     }
 
     // ==========================================
-    // 7. ボーナスステージ
+    // 7. ボーナスステージ（何十何 + 何十 の4択）
     // ==========================================
-    function startBonusStage(level = 1) {
+    function startBonusStage() {
       isBonusActive = true;
       isBonusQuestionLocked = false;
-
-      const modal = document.getElementById('bonus-modal');
-      const timeupOverlay = document.getElementById('timeup-overlay');
-
-      timeupOverlay.classList.add('opacity-0', 'pointer-events-none');
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-
       bonusTimeLeft = 60;
       bonusEarnedPts = 0;
+
+      document.getElementById('timeup-overlay').classList.add('opacity-0', 'pointer-events-none');
+      document.getElementById('bonus-modal').classList.remove('opacity-0', 'pointer-events-none');
       document.getElementById('bonus-timer-val').innerText = bonusTimeLeft;
       document.getElementById('bonus-score-val').innerText = '0';
 
@@ -1239,7 +1221,6 @@
       bonusTimerId = setInterval(() => {
         bonusTimeLeft--;
         document.getElementById('bonus-timer-val').innerText = bonusTimeLeft;
-
         if (bonusTimeLeft <= 0) {
           clearInterval(bonusTimerId);
           bonusTimerId = null;
@@ -1249,75 +1230,56 @@
     }
 
     function generateNextBonusProblem() {
-      const tensA = Math.floor(Math.random() * 7) + 1;
-      const onesA = Math.floor(Math.random() * 9) + 1;
-      const num1 = tensA * 10 + onesA;
+      let tensA, onesA, tensB;
+      do {
+        tensA = (Math.floor(Math.random() * 8) + 1) * 10;
+        onesA = Math.floor(Math.random() * 9) + 1;
+        tensB = (Math.floor(Math.random() * 8) + 1) * 10;
+      } while (tensA + onesA + tensB > 100);
 
-      const maxTensB = 9 - tensA;
-      const tensB = Math.floor(Math.random() * maxTensB) + 1;
-      const num2 = tensB * 10;
+      const num1 = tensA + onesA;
+      const num2 = tensB;
+      currentBonusAnswer = num1 + num2;
+      const trickWrong = num1 + (num2 / 10);
 
-      const correctAns = num1 + num2;
-      const trickAns = num1 + tensB;
-
-      const optionsSet = new Set();
-      optionsSet.add(correctAns);
-      optionsSet.add(trickAns);
-
-      while (optionsSet.size < 4) {
-        let dummy = correctAns + (Math.floor(Math.random() * 5) - 2) * 10;
-        if (dummy <= 0 || dummy > 100 || dummy === correctAns || dummy === trickAns) {
-          dummy = Math.floor(Math.random() * 90) + 10;
-        }
-        optionsSet.add(dummy);
+      const options = new Set([currentBonusAnswer, trickWrong]);
+      while (options.size < 4) {
+        const delta = (Math.floor(Math.random() * 5) - 2) * 10 || 10;
+        const candidate = currentBonusAnswer + delta;
+        if (candidate > 0 && candidate <= 100) options.add(candidate);
       }
 
-      const options = Array.from(optionsSet);
-      for (let i = options.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [options[i], options[j]] = [options[j], options[i]];
-      }
-
-      currentBonusProblem = { num1, num2, correctAns, trickAns, options };
-
+      const shuffled = Array.from(options).sort(() => Math.random() - 0.5);
       document.getElementById('bonus-problem-text').innerText = `${num1} + ${num2} = ?`;
 
-      renderBonusOptions(options);
-    }
-
-    function renderBonusOptions(options) {
-      const optionsContainer = document.getElementById('bonus-options');
-      optionsContainer.innerHTML = '';
-
-      options.forEach(optVal => {
+      const container = document.getElementById('bonus-options');
+      container.innerHTML = '';
+      shuffled.forEach(val => {
         const btn = document.createElement('button');
-        btn.className = 'aspect-square w-full bg-gradient-to-br from-amber-50 via-yellow-100 to-amber-100 hover:from-yellow-100 hover:to-amber-200 text-amber-950 font-black text-2xl sm:text-4xl rounded-2xl sm:rounded-3xl shadow-[0_5px_0_#d97706] active:translate-y-1 active:shadow-none transition-all font-fredoka flex items-center justify-center border-3 sm:border-4 border-amber-300 select-none';
-        btn.innerText = optVal;
-        btn.onclick = () => checkBonusAnswer(optVal, btn);
-        optionsContainer.appendChild(btn);
+        btn.className = 'aspect-square w-full bg-yellow-100 hover:bg-yellow-200 border-2 border-yellow-300 rounded-2xl shadow-[0_4px_0_#facc15] active:translate-y-1 active:shadow-none font-fredoka text-2xl sm:text-4xl font-black text-gray-900 flex items-center justify-center transition-all';
+        btn.innerText = val;
+        btn.onclick = () => checkBonusAnswer(val, btn);
+        container.appendChild(btn);
       });
     }
 
-    function checkBonusAnswer(chosen, btnElem) {
+    function checkBonusAnswer(chosen, btn) {
       if (bonusTimeLeft <= 0 || !isBonusActive || isBonusQuestionLocked) return;
-
-      if (chosen === currentBonusProblem.correctAns) {
+      if (chosen === currentBonusAnswer) {
         isBonusQuestionLocked = true;
         playSound('correct');
         bonusEarnedPts += 1;
         document.getElementById('bonus-score-val').innerText = bonusEarnedPts;
-        
-        btnElem.className = 'aspect-square w-full bg-gradient-to-br from-yellow-200 to-amber-200 text-red-600 font-black text-3xl sm:text-5xl rounded-2xl sm:rounded-3xl shadow-[0_5px_0_#d97706] transition-all font-fredoka flex items-center justify-center border-4 border-red-400 select-none animate-bounce';
-
+        btn.classList.remove('text-gray-900');
+        btn.classList.add('text-red-600', 'animate-bounce');
         setTimeout(() => {
           isBonusQuestionLocked = false;
-          if (bonusTimeLeft > 0 && isBonusActive) {
-            generateNextBonusProblem();
-          }
+          if (bonusTimeLeft > 0 && isBonusActive) generateNextBonusProblem();
         }, 800);
       } else {
         playSound('tap');
-        btnElem.className = 'aspect-square w-full bg-red-100 text-rose-500 font-black text-2xl sm:text-4xl rounded-2xl sm:rounded-3xl border-3 border-rose-300 font-fredoka flex items-center justify-center animate-shake opacity-60 pointer-events-none';
+        btn.classList.add('animate-shake');
+        setTimeout(() => btn.classList.remove('animate-shake'), 350);
       }
     }
 
@@ -1325,21 +1287,17 @@
       isBonusActive = false;
       playSound('fanfare');
       confetti({ particleCount: 100, spread: 80, origin: { y: 0.5 } });
-
       document.getElementById('timeup-score-val').innerText = bonusEarnedPts;
       const overlay = document.getElementById('timeup-overlay');
       overlay.classList.remove('opacity-0', 'pointer-events-none');
 
       setTimeout(() => {
         overlay.classList.add('opacity-0', 'pointer-events-none');
-        const modal = document.getElementById('bonus-modal');
-        modal.classList.add('opacity-0', 'pointer-events-none');
-
+        document.getElementById('bonus-modal').classList.add('opacity-0', 'pointer-events-none');
         totalScore += bonusEarnedPts;
         nextBonusScoreThreshold = (Math.floor(totalScore / 50) + 1) * 50;
         updateHeaderUI();
         saveGameProgress();
-
         if (bonusEarnedPts > 0) {
           openDotModal(bonusEarnedPts);
         } else {
@@ -1349,13 +1307,12 @@
     }
 
     // ==========================================
-    // 8. ヒーローSVG描画
+    // 8. ヒーローSVG描画 & ドック & 図鑑
     // ==========================================
     function createHeroSVG(hero, size = 50) {
       if (!hero) return '';
       const c = hero.color || '#ef4444';
       const s = hero.suit || '#f87171';
-      
       return `
         <svg width="${size}" height="${size}" viewBox="0 0 60 70" class="drop-shadow-md select-none pointer-events-none">
           <circle cx="30" cy="35" r="28" fill="${c}" opacity="0.15"/>
@@ -1367,21 +1324,17 @@
           <path d="M 42 28 L 50 40 L 46 42 L 40 32 Z" fill="${s}" stroke="${c}" stroke-width="1.5"/>
           <circle cx="30" cy="18" r="11" fill="${c}"/>
           <path d="M 22 17 Q 30 11 38 17 Q 30 23 22 17 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-          <circle cx="26" cy="17" r="1.5" fill="#ffffff"/>
-          <circle cx="34" cy="17" r="1.5" fill="#ffffff"/>
+          <circle cx="26" cy="17" r="1.5" fill="#0284c7"/>
+          <circle cx="34" cy="17" r="1.5" fill="#0284c7"/>
           <path d="M 30 7 L 30 2 M 30 7 L 26 4 M 30 7 L 34 4" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>
         </svg>
       `;
     }
 
-    // ==========================================
-    // 9. ドック & 図鑑 (5x4)
-    // ==========================================
     function updateHeroDock() {
       const dock = document.getElementById('hero-dock');
       if (!dock) return;
       dock.innerHTML = '';
-
       unlockedHeroIds.forEach(id => {
         const hero = HEROES_DATA.find(h => h.id === id);
         if (hero) {
@@ -1396,14 +1349,12 @@
     function openZukanModal() {
       playSound('tap');
       renderZukanGrid();
-      const modal = document.getElementById('zukan-modal');
-      modal.classList.remove('opacity-0', 'pointer-events-none');
+      document.getElementById('zukan-modal').classList.remove('opacity-0', 'pointer-events-none');
     }
 
     function closeZukanModal() {
       playSound('tap');
-      const modal = document.getElementById('zukan-modal');
-      modal.classList.add('opacity-0', 'pointer-events-none');
+      document.getElementById('zukan-modal').classList.add('opacity-0', 'pointer-events-none');
     }
 
     function renderZukanGrid() {
@@ -1414,13 +1365,11 @@
       HEROES_DATA.forEach(hero => {
         const isUnlocked = unlockedHeroIds.includes(hero.id);
         const card = document.createElement('div');
-        
         card.className = `relative flex flex-col items-center justify-between p-1 rounded-xl border transition-all h-full overflow-hidden ${
-          isUnlocked 
-            ? 'bg-gradient-to-b from-white to-pink-50 border-pink-300 shadow-sm' 
+          isUnlocked
+            ? 'bg-gradient-to-b from-white to-pink-50 border-pink-300 shadow-sm'
             : 'bg-gray-100 border-gray-300 opacity-60'
         }`;
-
         card.innerHTML = `
           <div class="absolute top-0.5 left-0.5 bg-gray-800 text-white font-extrabold text-[9px] sm:text-[10px] px-1.5 py-0.2 rounded-full z-10 shadow">
             ${hero.colorName}
@@ -1443,8 +1392,155 @@
     }
 
     // ==========================================
-    // 10. セーブ＆ロード
+    // 10. セーブ＆ロード（7桁のあいことば暗号化・復号化）
     // ==========================================
+    let loadCodeInput = '';
+
+    function encodePassword(h, d, s) {
+      const ch = Math.max(0, Math.min(20, Math.floor(h)));
+      const cd = Math.max(0, Math.min(99, Math.floor(d)));
+      const cs = Math.max(0, Math.min(999, Math.floor(s)));
+      const raw = ch * 100000 + cd * 1000 + cs;
+      const encoded = ((raw * 3719) + 1842731) % 10000000;
+      return String(encoded).padStart(7, '0');
+    }
+
+    function decodePassword(codeStr) {
+      if (!/^\d{7}$/.test(codeStr)) return null;
+      const MOD = 10000000n;
+      // 3719 の MOD におけるモジュラ逆元を自動計算（拡張ユークリッドの互除法）
+      let a = 3719n, m = MOD, x0 = 0n, x1 = 1n;
+      while (a > 1n) {
+        const q = a / m;
+        [a, m] = [m, a % m];
+        [x0, x1] = [x1 - q * x0, x0];
+      }
+      const inv = (x1 + MOD) % MOD;
+
+      const num = parseInt(codeStr, 10);
+      const diff = (BigInt(num) - 1842731n + MOD) % MOD;
+      const raw = Number((diff * inv) % MOD);
+      const h = Math.floor(raw / 100000);
+      const d = Math.floor((raw % 100000) / 1000);
+      const s = raw % 1000;
+      if (h < 0 || h > 20 || d < 0 || d > 99 || s < 0 || s > 999) {
+        return null;
+      }
+      return { h, d, s };
+    }
+
+    function openSaveModal() {
+      playSound('tap');
+      const h = unlockedHeroIds.length;
+      const d = connectedDotCount;
+      const s = Math.min(999, totalScore);
+      const code = encodePassword(h, d, s);
+
+      document.getElementById('save-code-display').innerText = code;
+      document.getElementById('save-info-hero').innerText = h;
+      document.getElementById('save-info-dot').innerText = d;
+      document.getElementById('save-info-score').innerText = s;
+      document.getElementById('copy-btn-text').innerText = 'コピーする';
+
+      const modal = document.getElementById('save-modal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeSaveModal() {
+      playSound('tap');
+      const modal = document.getElementById('save-modal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function copySaveCode() {
+      const code = document.getElementById('save-code-display').innerText.trim();
+      const textarea = document.createElement('textarea');
+      textarea.value = code;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        playSound('correct');
+        document.getElementById('copy-btn-text').innerText = 'コピーしたよ！';
+        setTimeout(() => {
+          const btnText = document.getElementById('copy-btn-text');
+          if (btnText) btnText.innerText = 'コピーする';
+        }, 2000);
+      } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
+    function openLoadModal() {
+      playSound('tap');
+      loadCodeInput = '';
+      updateLoadCodeDisplay();
+      document.getElementById('load-error-msg').innerText = '';
+      const modal = document.getElementById('load-modal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function closeLoadModal() {
+      playSound('tap');
+      const modal = document.getElementById('load-modal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function pressLoadKey(key) {
+      playSound('tap');
+      document.getElementById('load-error-msg').innerText = '';
+      if (key === 'clear') {
+        loadCodeInput = '';
+      } else if (key === 'back') {
+        loadCodeInput = loadCodeInput.slice(0, -1);
+      } else if (loadCodeInput.length < 7) {
+        loadCodeInput += key;
+      }
+      updateLoadCodeDisplay();
+    }
+
+    function updateLoadCodeDisplay() {
+      const el = document.getElementById('load-code-display');
+      if (!el) return;
+      const padded = loadCodeInput.padEnd(7, '_');
+      el.innerText = padded.split('').join(' ');
+    }
+
+    function submitLoadCode() {
+      const errEl = document.getElementById('load-error-msg');
+      if (loadCodeInput.length !== 7) {
+        playSound('tap');
+        errEl.innerText = '7けたの すうじを すべて いれてね！';
+        return;
+      }
+      const data = decodePassword(loadCodeInput);
+      if (!data) {
+        playSound('tap');
+        errEl.innerText = 'あいことばが ちがうよ！もういちど たしかめてね。';
+        return;
+      }
+
+      // データ復元
+      unlockedHeroIds = HEROES_DATA.slice(0, data.h).map(hero => hero.id);
+      connectedDotCount = data.d;
+      totalScore = data.s;
+      nextBonusScoreThreshold = (Math.floor(totalScore / 50) + 1) * 50;
+
+      saveGameProgress();
+      updateHeroDock();
+      updateHeaderUI();
+
+      playSound('fanfare');
+      closeLoadModal();
+      const titleScreen = document.getElementById('title-screen');
+      if (titleScreen) {
+        titleScreen.classList.add('opacity-0', 'pointer-events-none');
+      }
+      startStage(true);
+    }
+
     function saveGameProgress() {
       try {
         const data = {
